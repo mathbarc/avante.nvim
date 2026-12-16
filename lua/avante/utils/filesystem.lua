@@ -33,7 +33,10 @@ function M.normalize(filepath) return vim.fs.normalize(filepath, { expand_env = 
 
 ---Resolve relative paths against the project root.
 function M.resolve_project_path(path)
-  if not path or path == "" then return path end
+  if not path or path == "" then
+    local project_root = require("avante.utils").get_project_root()
+    return M.normalize(vim.fs.abspath(project_root))
+  end
   if vim.fn.isabsolutepath(path) == 1 or path:sub(1, 7) == "term://" then return path end
   local project_root = require("avante.utils").get_project_root()
   return M.normalize(vim.fs.abspath(vim.fs.joinpath(project_root, path)))
